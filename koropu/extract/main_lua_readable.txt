@@ -1,0 +1,411 @@
+-- Koropu reusable motor engine. N67 CN 3.1.190 only.
+local lvgl=require('lvgl')
+local MODULE_SIZE=428760
+local MODULE_BIN=table.concat({<<BLOB len=289>>,'\r',<<BLOB len=76>>,'\r',<<BLOB len=256>>,'\r',<<BLOB len=32506>>,'\r',<<BLOB len=144>>,'\r',<<BLOB len=66>>,'\r',<<BLOB len=342>>,'\r',<<BLOB len=50>>,'\r',<<BLOB len=26>>,'\r',<<BLOB len=454>>,'\r',<<BLOB len=256>>,'\r',<<BLOB len=428>>,'\r',<<BLOB len=796>>,'\r',<<BLOB len=828>>,'\r',<<BLOB len=76>>,'\r',<<BLOB len=56>>,'\r',<<BLOB len=22>>,'\r',<<BLOB len=38>>,'\r',<<BLOB len=1946>>,'\r',<<BLOB len=6>>,'\r',<<BLOB len=124>>,'\r',<<BLOB len=362>>,'\r',<<BLOB len=660>>,'\r',<<BLOB len=1012>>,'\r',<<BLOB len=386>>,'\r',<<BLOB len=70>>,'\r',<<BLOB len=106>>,'\r',<<BLOB len=40>>,'\r',<<BLOB len=40>>,'\r',<<BLOB len=40>>,'\r',<<BLOB len=40>>,'\r',<<BLOB len=40>>,'\r',<<BLOB len=48>>,'\r',<<BLOB len=588>>,'\r',<<BLOB len=274>>,'\r',<<BLOB len=162>>,'\r',<<BLOB len=92>>,'\r',<<BLOB len=98>>,'\r',<<BLOB len=556>>,'\r',<<BLOB len=298>>,'\r',<<BLOB len=280>>,'\r',<<BLOB len=772>>,'\r',<<BLOB len=1775>>,'\r',<<BLOB len=22>>,'\r',<<BLOB len=50>>,'\r',<<BLOB len=26>>,'\r',<<BLOB len=42>>,'\r',<<BLOB len=26>>,'\r',<<BLOB len=29>>,'\r',<<BLOB len=17>>,'\r',<<BLOB len=26>>,'\r',<<BLOB len=25>>,'\r',<<BLOB len=21>>,'\r',<<BLOB len=26>>,'\r',<<BLOB len=42>>,'\r',<<BLOB len=26>>,'\r',<<BLOB len=40>>,'\r',<<BLOB len=24>>,'\r',<<BLOB len=40>>,'\r',<<BLOB len=24>>,'\r',<<BLOB len=40>>,'\r',<<BLOB len=24>>,'\r',<<BLOB len=40>>,'\r',<<BLOB len=22>>,'\r',<<BLOB len=379>>,'\r',<<BLOB len=170>>,'\r',<<BLOB len=1030>>,'\r',<<BLOB len=3586>>,'\r',<<BLOB len=44>>,'\r',<<BLOB len=168>>,'\r',<<BLOB len=30>>,'\r',<<BLOB len=656>>,'\r',<<BLOB len=822>>,'\r',<<BLOB len=1486>>,'\r',<<BLOB len=310>>,'\r',<<BLOB len=1704>>,'\r',<<BLOB len=36>>,'\r',<<BLOB len=1972>>,'\r',<<BLOB len=380>>,'\r',<<BLOB len=360>>,'\r',<<BLOB len=36>>,'\r',<<BLOB len=810>>,'\r',<<BLOB len=2508>>,'\r',<<BLOB len=340>>,'\r',<<BLOB len=156>>,'\r',<<BLOB len=186>>,'\r',<<BLOB len=536>>,'\r',<<BLOB len=306>>,'\r',<<BLOB len=580>>,'\r',<<BLOB len=1598>>,'\r',<<BLOB len=154>>,'\r',<<BLOB len=454>>,'\r',<<BLOB len=34>>,'\r',<<BLOB len=266>>,'\r',<<BLOB len=34>>,'\r',<<BLOB len=370>>,'\r',<<BLOB len=626>>,'\r',<<BLOB len=1216>>,'\r',<<BLOB len=458>>,'\r',<<BLOB len=224>>,'\r',<<BLOB len=702>>,'\r',<<BLOB len=482>>,'\r',<<BLOB len=8>>,'\r',<<BLOB len=12>>,'\r',<<BLOB len=24>>,'\r',<<BLOB len=586>>,'\r',<<BLOB len=22>>,'\r',<<BLOB len=212>>,'\r',<<BLOB len=82>>,'\r',<<BLOB len=44>>,'\r',<<BLOB len=104>>,'\r',<<BLOB len=36>>,'\r',<<BLOB len=180>>,'\r',<<BLOB len=44>>,'\r',<<BLOB len=198>>,'\r',<<BLOB len=884>>,'\r',<<BLOB len=332>>,'\r',<<BLOB len=514>>,'\r',<<BLOB len=2200>>,'\r',<<BLOB len=84>>,'\r',<<BLOB len=172>>,'\r',<<BLOB len=838>>,'\r',<<BLOB len=62>>,'\r',<<BLOB len=136>>,'\r',<<BLOB len=52>>,'\r',<<BLOB len=780>>,'\r',<<BLOB len=1694>>,'\r',<<BLOB len=34>>,'\r',<<BLOB len=476>>,'\r',<<BLOB len=124>>,'\r',<<BLOB len=194>>,'\r',<<BLOB len=166>>,'\r',<<BLOB len=72>>,'\r',<<BLOB len=228>>,'\r',<<BLOB len=108>>,'\r',<<BLOB len=48>>,'\r',<<BLOB len=608>>,'\r',<<BLOB len=476>>,'\r',<<BLOB len=1526>>,'\r',<<BLOB len=594>>,'\r',<<BLOB len=20>>,'\r',<<BLOB len=1184>>,'\r',<<BLOB len=78>>,'\r',<<BLOB len=74>>,'\r',<<BLOB len=172>>,'\r',<<BLOB len=1274>>,'\r',<<BLOB len=790>>,'\r',<<BLOB len=110>>,'\r',<<BLOB len=64>>,'\r',<<BLOB len=508>>,'\r',<<BLOB len=432>>,'\r',<<BLOB len=472>>,'\r',<<BLOB len=432>>,'\r',<<BLOB len=134>>,'\r',<<BLOB len=650>>,'\r',<<BLOB len=272>>,'\r',<<BLOB len=12>>,'\r',<<BLOB len=48>>,'\r',<<BLOB len=378>>,'\r',<<BLOB len=244>>,'\r',<<BLOB len=16>>,'\r',<<BLOB len=42>>,'\r',<<BLOB len=398>>,'\r',<<BLOB len=336>>,'\r',<<BLOB len=32>>,'\r',<<BLOB len=546>>,'\r',<<BLOB len=18>>,'\r',<<BLOB len=30>>,'\r',<<BLOB len=212>>,'\r',<<BLOB len=12>>,'\r',<<BLOB len=8>>,'\r',<<BLOB len=40>>,'\r',<<BLOB len=144>>,'\r',<<BLOB len=224>>,'\r',<<BLOB len=84>>,'\r',<<BLOB len=14>>,'\r',<<BLOB len=238>>,'\r',<<BLOB len=340>>,'\r',<<BLOB len=50>>,'\r',<<BLOB len=1927>>,'\r',<<BLOB len=396>>,'\r',<<BLOB len=2902>>,'\r',<<BLOB len=2039>>,'\r',<<BLOB len=668>>,'\r',<<BLOB len=648>>,'\r',<<BLOB len=766>>,'\r',<<BLOB len=403>>,'\r',<<BLOB len=12>>,'\r',<<BLOB len=235>>,'\r',<<BLOB len=304>>,'\r',<<BLOB len=15065>>,'\r',<<BLOB len=8252>>,'\r',<<BLOB len=2008>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=140>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=40>>,'\r',<<BLOB len=64>>,'\r',<<BLOB len=40>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=120>>,'\r',<<BLOB len=24>>,'\r',<<BLOB len=24>>,'\r',<<BLOB len=1324>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=60>>,'\r',<<BLOB len=44>>,'\r',<<BLOB len=28>>,'\r',<<BLOB len=76>>,'\r',<<BLOB len=36>>,'\r',<<BLOB len=36>>,'\r',<<BLOB len=488>>,'\r',<<BLOB len=52>>,'\r',<<BLOB len=528>>,'\r',<<BLOB len=28>>,'\r',<<BLOB len=28>>,'\r',<<BLOB len=180>>,'\r',<<BLOB len=28>>,'\r',<<BLOB len=76>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=268>>,'\r',<<BLOB len=28>>,'\r',<<BLOB len=76>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=52>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=100>>,'\r',<<BLOB len=52>>,'\r',<<BLOB len=52>>,'\r',<<BLOB len=52>>,'\r',<<BLOB len=52>>,'\r',<<BLOB len=52>>,'\r',<<BLOB len=52>>,'\r',<<BLOB len=832>>,'\r',<<BLOB len=76>>,'\r',<<BLOB len=200>>,'\r',<<BLOB len=212>>,'\r',<<BLOB len=1092>>,'\r',<<BLOB len=168>>,'\r',<<BLOB len=8>>,'\r',<<BLOB len=8>>,'\r',<<BLOB len=8>>,'\r',<<BLOB len=8>>,'\r',<<BLOB len=5064>>,'\r',<<BLOB len=282711>>,'\r',<<BLOB len=124>>,'\r',<<BLOB len=32>>,'\r',<<BLOB len=40>>,'\r',<<BLOB len=64>>,'\r',<<BLOB len=136>>,'\r',<<BLOB len=28>>,'\r',<<BLOB len=148>>,'\r',<<BLOB len=16>>,'\r',<<BLOB len=16>>,'\r',<<BLOB len=28>>,'\r',<<BLOB len=88>>,'\r',<<BLOB len=196>>,'\r',<<BLOB len=172>>,'\r',<<BLOB len=16>>,'\r',<<BLOB len=64>>,'\r',<<BLOB len=118>>})
+local FIXUPS={{32860,0},{34132,0},{34136,0},{34140,0},{34152,0},{34156,0},{34472,0},{35204,0},{35212,0},{35216,0},{35220,0},{35224,0},{35228,0},{35232,0},{35384,0},{35388,0},{35396,0},{35400,0},{35404,0},{35492,0},{35496,0},{35500,0},{35504,0},{35508,0},{35648,0},{35656,0},{35660,0},{35664,0},{35668,0},{35672,0},{35724,0},{35728,0},{35732,0},{35736,0},{35768,0},{35772,0},{35792,0},{36104,0},{36108,0},{36116,0},{36120,0},{37160,0},{37168,0},{37172,0},{37176,0},{37180,0},{37184,0},{37228,0},{37236,0},{37424,0},{37428,0},{37432,0},{37436,0},{37440,0},{37444,0},{37448,0},{37452,0},{37456,0},{37460,0},{37464,0},{37668,0},{37672,0},{37676,0},{37680,0},{37684,0},{37688,0},{37692,0},{37696,0},{37700,0},{37704,0},{37708,0},{38172,0},{38176,0},{38180,0},{38184,0},{38196,0},{38200,0},{38204,0},{38208,0},{38212,0},{38220,0},{38444,0},{38448,0},{38452,0},{38456,0},{38464,0},{38468,0},{38472,0},{38476,0},{38480,0},{38484,0},{38496,0},{38508,0},{38520,0},{38532,0},{38624,0},{38636,1},{38652,0},{38668,0},{38892,0},{38900,0},{39788,0},{40680,0},{40684,0},{41176,0},{41180,0},{41184,0},{41548,0},{41552,0},{41556,0},{41808,0},{41812,0},{41916,0},{41920,0},{41948,0},{42004,0},{42020,0},{42556,0},{42560,0},{42564,0},{42568,0},{43188,0},{43192,0},{43196,0},{43204,0},{43208,0},{43212,0},{43216,0},{43220,0},{43544,0},{43548,0},{43552,0},{43556,0},{43560,0},{43564,0},{43568,0},{43572,0},{43576,0},{43580,0},{43584,0},{43588,0},{43592,0},{43596,0},{43600,0},{45684,0},{45688,0},{45692,0},{45696,0},{45700,0},{45704,0},{45708,0},{45712,0},{45716,0},{45720,0},{45724,0},{45728,0},{45732,0},{45736,0},{45740,0},{45744,0},{45748,0},{45752,0},{45756,0},{45760,0},{45764,0},{45768,0},{46140,0},{46144,0},{46148,0},{46152,0},{46156,0},{46160,0},{46164,0},{46168,0},{46172,0},{46176,0},{46180,0},{46184,0},{46188,0},{46192,0},{46196,0},{46200,0},{46204,0},{46208,0},{46212,0},{46216,0},{46244,0},{46280,0},{46952,0},{46968,0},{47028,0},{47080,0},{47204,0},{48228,0},{48256,0},{48388,0},{52700,0},{52720,0},{52776,0},{54272,0},{54276,0},{54280,0},{54284,0},{55748,0},{55932,0},{55936,0},{56240,0},{56244,0},{56248,0},{56252,0},{56256,0},{56260,0},{59380,0},{59384,0},{59392,0},{59396,0},{59452,0},{67272,0},{67332,0},{67356,0},{67368,0},{67380,0},{67392,0},{67404,0},{69212,0},{69216,0},{69220,0},{69224,0},{69228,0},{69232,0},{69356,0},{69636,0},{69640,0},{70936,0},{70940,0},{70944,0},{74256,0},{74268,0},{74272,0},{74276,0},{74432,0},{74632,0},{74756,0},{77164,0},{77436,0},{77440,0},{77452,0},{77612,0},{77620,0},{77976,0},{77980,0},{77984,0},{77988,0},{77992,0},{77996,0},{78000,0},{78016,1},{78500,0},{78684,0},{78692,0},{80160,0},{80164,0},{80168,1},{80176,0},{80180,0},{80192,0},{80196,1},{80204,0},{80208,0},{80212,0},{80240,0},{81148,0},{81152,0},{81192,0},{81480,0},{81488,0},{81492,0},{81496,0},{81660,0},{81780,0},{82576,0},{82580,0},{82584,0},{83240,0},{83248,0},{83252,0},{85784,0},{85788,0},{85792,0},{85796,0},{85800,0},{85804,0},{85808,0},{85812,0},{85816,0},{85820,0},{85824,0},{85828,0},{85832,0},{85836,0},{85840,0},{85844,0},{85856,0},{85860,0},{85864,0},{85868,0},{85872,0},{85876,0},{85880,0},{85884,0},{85888,0},{85892,0},{85900,0},{85904,0},{85908,0},{85912,0},{85916,0},{85928,0},{85932,0},{85940,0},{85944,0},{85948,0},{85952,0},{85956,0},{85960,0},{85964,0},{85968,0},{85972,0},{85976,0},{85980,0},{85984,0},{85988,0},{85992,0},{85996,0},{86828,0},{86832,0},{86836,0},{86840,0},{86844,0},{86848,0},{86852,0},{86856,0},{86860,0},{86864,0},{86868,0},{86872,0},{86876,0},{86880,0},{86884,0},{86888,0},{86896,0},{86900,0},{86904,0},{86908,0},{86912,0},{86920,0},{86924,0},{86928,0},{86932,0},{86936,0},{86940,0},{87720,0},{87732,0},{88804,0},{88832,0},{89520,0},{89524,0},{89528,0},{89532,0},{89536,0},{89544,0},{90580,0},{91104,0},{91116,0},{91120,0},{91124,0},{91132,0},{91656,0},{91688,0},{91692,0},{91696,0},{91824,0},{91828,0},{91832,0},{91836,0},{91840,0},{91856,0},{91860,0},{91996,0},{92000,0},{92012,0},{92024,0},{92044,0},{92164,0},{92168,0},{92172,0},{92176,0},{92260,0},{92268,0},{92796,0},{92804,0},{92808,0},{92812,0},{92816,0},{92840,0},{92844,0},{92848,0},{92852,0},{92860,0},{93648,0},{93652,0},{93656,0},{93660,0},{93664,0},{93668,0},{93672,0},{93676,0},{93684,0},{95388,0},{95392,0},{95396,0},{95400,0},{95404,0},{95408,0},{95412,0},{95420,0},{95428,0},{95432,0},{95452,0},{95456,0},{95460,0},{95536,0},{108636,0},{108652,0},{108668,0},{108684,0},{108700,0},{108716,0},{108732,0},{108748,0},{108764,0},{146304,0},{146308,0},{146312,0},{146316,0},{146320,0},{146324,0},{146328,0},{146332,0},{146344,0}}
+local function relocate_chunk(base,offset)
+  assert(base>=0x3c000020 and base+#MODULE_BIN<0x3efffff8,'module range')
+  local limit=math.min(offset+4096,#MODULE_BIN)
+  assert(offset>=0 and offset%4096==0 and offset<limit,'chunk range')
+  local out,cursor={},offset+1
+  for _,f in ipairs(FIXUPS) do
+    local off,exec=f[1],f[2]
+    if off>=offset and off<limit then
+      assert(off%4==0 and off+4<=limit and off+1>=cursor,'bad relocation')
+      out[#out+1]=MODULE_BIN:sub(cursor,off)
+      local value=string.unpack('<I4',MODULE_BIN,off+1)
+      out[#out+1]=string.pack('<I4',value+base-(exec==1 and 0x20000000 or 0))
+      cursor=off+5
+    end
+  end
+  out[#out+1]=MODULE_BIN:sub(cursor,limit)
+  return table.concat(out)
+end
+-- Offline audit compatibility; the live installer copies relocate_chunk()
+-- results directly and never builds this complete relocated image.
+local function relocate_payload(base)
+  local out={}
+  for offset=0,#MODULE_BIN-1,4096 do out[#out+1]=relocate_chunk(base,offset) end
+  return table.concat(out)
+end
+local phase
+local OFF_MAGIC=0x0
+local OFF_PGSIGNAL=0x8100
+local OFF_PGCREATE=0x8000
+local OFF_PGRESUME=0x8060
+local OFF_PGPAUSE=0x80ac
+local OFF_PGDESTROY=0x80e0
+local OFF_APP_TICK=0x8104
+local OFF_APP_EVENT=0x813c
+local OFF_TIMER_BOOTSTRAP=0x73e
+local OFF_REGTICK=0xa
+local OFF_INSTALL_CHECK=0x8570
+local OFF_API_REGISTER=0x798
+local OFF_API_UNREGISTER=0x9c2
+local OFF_API_QUERY=0xa78
+local OFF_API_SEND=0xaf2
+local OFF_API_POLL=0xc1e
+local OFF_API_THEME=0xca8
+local OFF_API_OVERLAY=0xdb6
+local OFF_API_ANIMATION=0xe16
+local OFF_API_LEGACY=0xe76
+local OFF_SETTINGS_COUNT=0x154a
+local OFF_SETTINGS_KEY=0x1572
+local OFF_SETTINGS_CREATE=0x15b2
+local OFF_SETTINGS_UPDATE=0x164a
+local OFF_SETTINGS_EVENT=0x16ba
+local OFF_GM_RADIO_RESULT=0x1708
+local OFF_GM_RADIO_FAILED=0x17aa
+local OFF_GM_RADIO_STARTED=0x17f4
+local OFF_GM_RADIO_STOPPED=0x1822
+local OFF_GM_RADIO_ADV_STARTED=0x1854
+local OFF_GM_RADIO_ADV_STOPPED=0x1880
+local OFF_GM_RADIO_LINK_IGNORED=0x18ac
+local OFF_OTA_PREPARE=0x1406
+local OFF_OTA_IGNORE=0x1404
+local RES = {size=0x8000}
+local APP_ID, PAGE_ID = 0xe9ec, 0xe9ec0001
+local TITLE, RELEASE = '余音', 18
+local MALLOC, MEMCPY = 0xc0f1171, 0xc4b49f1
+local EXEC, BLOCK, MODULE_BLOCK, REG_TIMER, BRIDGE = 0,0,0,nil,0
+local module_ready, block_ready, armed = false,false,false
+local owners, ranges, work, shell_count = {},{},nil,0
+local batch, last_phase = false,'就绪'
+local LOG, MARK, DUMP = '/data/koropu-enginemotor-install.log','/data/koropu-enginemotor-install.mark','/data/koropu-enginemotor-read.txt'
+local function word(s,o) return string.unpack('<I4',s,o+1) end
+local function hx(n) return string.format('0x%08x',n) end
+local function heap(p,n) return p and p%4==0 and p>=0x3c000020 and p+(n or 4)<0x3efffff8 end
+local function keep(s) owners[#owners+1]=s;return s end
+local function log(s)
+local f=io.open(LOG,'ab');if f then f:write(s..'\n');f:close() end
+end
+local function mark(s)
+last_phase=s;local f=io.open(MARK,'wb');if f then f:write(s);f:close() end
+log(string.format('[%d] %s',shell_count,s))
+end
+local function yield_step() coroutine.yield() end
+local function shell(cmd)
+shell_count=shell_count+1
+local ok,kind,code=os.execute(cmd)
+assert(ok==true and kind=='exit' and code==0,
+'shell '..tostring(ok)..'/'..tostring(kind)..'/'..tostring(code))
+yield_step()
+end
+local function own(p,n) assert(heap(p,n));ranges[#ranges+1]={p,p+n} end
+local function write32(p,v)
+local allowed=false
+for _,r in ipairs(ranges) do if p>=r[1] and p+4<=r[2] then allowed=true;break end end
+assert(allowed and p%4==0,'unowned write '..hx(p))
+shell(string.format('mw %s=%08x',hx(p),v))
+end
+local function read(p,n)
+assert(n>0 and n<=128 and (heap(p&~3,n+4) or (p>=0x20000000 and p+n<=0x20100000) or (p>=0x2c080000 and p+n<=0x2c7ea438) or (p>=0xc080000 and p+n<=0xc7ea438)), 'read range')
+shell(string.format('xd %s %d > %s',hx(p),n,DUMP))
+local f=assert(io.open(DUMP,'rb'),'memory dump missing');local t=f:read('*a');f:close()
+local out={}
+for line in t:gmatch('[^\r\n]+') do
+local bytes=line:match('^%x%x%x%x:%s(.*)$')
+if bytes then for h in bytes:sub(1,48):gmatch('(%x%x)%s') do
+out[#out+1]=string.char(tonumber(h,16));if #out==n then return table.concat(out) end
+end end
+end
+error('short memory dump '..hx(p))
+end
+local function owned_string(s)
+assert(#s>=128,'long string required')
+local p=tonumber(string.format('%p',s):match('0x(%x+)'),16)
+assert(heap(p,#s+16),'string address')
+local h=read(p,16);assert(h:byte(5)==0x14 and word(h,12)==#s,'Lua string ABI')
+return p+16,s
+end
+local function writes(parts)
+local n=batch and 48 or 1
+for start=1,#parts,n do
+local chunk={};for i=start,math.min(start+n-1,#parts) do chunk[#chunk+1]=parts[i] end
+shell(table.concat(chunk,';'))
+end
+end
+local function sync_code(p,n)
+  assert(n>0 and heap(p,n),'缓存同步范围不合法')
+  local label=last_phase
+  local first,last=p&~31,(p+n-1)&~31
+  local total=((last-first)//32+1)*2
+  local done=0
+  for _,reg in ipairs({0x7ffc080,0x7ffa018}) do
+    local parts={}
+    for line=first,last,32 do
+      local address=reg==0x7ffc080 and line or line-0x20000000
+      parts[#parts+1]=string.format('mw %s=%08x',hx(reg),address)
+      if #parts==48 or line==last then
+        done=done+#parts
+        if phase then phase(label..' '..((done*100)//total)..'%') end
+        writes(parts);parts={}
+      end
+    end
+  end
+end
+local TRAMP = (('70b50ff27c0404f1005482b06669009625686068a168e2682369a84702b0a06145f23900c4f23120e061bff34f8f002070bd00bf'
+..string.rep('0',152)):gsub('..',function(h) return string.char(tonumber(h,16)) end))
+local function fn(offset) return (EXEC+offset)|1 end
+local function native(f,a,b,c,d,e)
+assert(f%2==1 and (f==MALLOC or f==MEMCPY or (EXEC~=0 and f>=EXEC and f<EXEC+MODULE_SIZE)), 'native entry')
+local blob=TRAMP..string.pack('<I4I4I4I4I4I4I4I4',f,a or 0,b or 0,c or 0,d or 0,e or 0,0,0)
+local p,owner=owned_string(blob);local parts={}
+for line=p&~31,(p+224)&~31,32 do parts[#parts+1]=string.format('mw %s=%08x',hx(0x7ffc080),line) end
+if batch then
+parts[#parts+1]='exec '..hx((p-0x20000000)|1);shell(table.concat(parts,';'))
+else writes(parts);shell('exec '..hx((p-0x20000000)|1)) end
+local result=blob:sub(0x99,0xa0);assert(word(result,4)==0x42315039 and #owner==160,'native result')
+return word(result,0)
+end
+local function probe_batch()
+local scratch=string.rep('\0',192);local p,owner=owned_string(scratch);own(p,8)
+shell(string.format('mw %s=11223344;mw %s=55667788',hx(p),hx(p+4)))
+local bytes=read(p,8);assert(word(bytes,0)==0x11223344 and word(bytes,4)==0x55667788 and #owner==192,'NSH chaining unavailable')
+batch=true
+end
+local function write_media() end
+
+local function load_module()
+if module_ready then return end
+assert(#MODULE_BIN==MODULE_SIZE,'payload size')
+phase('复制原生模块')
+if MODULE_BLOCK==0 then MODULE_BLOCK=native(MALLOC,((MODULE_SIZE+255)//256)*256) end
+assert(heap(MODULE_BLOCK,MODULE_SIZE),'module allocation')
+own(MODULE_BLOCK,MODULE_SIZE);EXEC=MODULE_BLOCK-0x20000000;log('module='..hx(MODULE_BLOCK)..' bytes='..MODULE_SIZE)
+for offset=0,MODULE_SIZE-1,4096 do
+  local bytes=math.min(4096,MODULE_SIZE-offset)
+  local chunk=relocate_chunk(MODULE_BLOCK,offset)
+  if #chunk<128 then chunk=chunk..string.rep('\0',128-#chunk) end
+  local p,owner=owned_string(chunk)
+  native(MEMCPY,MODULE_BLOCK+offset,p,bytes)
+  assert(#owner>=bytes,'模块分块失效')
+  phase('复制马达代码 '..(((offset+bytes)*100)//MODULE_SIZE)..'%')
+  yield_step()
+end;phase('同步启动代码');sync_code(MODULE_BLOCK,0x798)
+phase('同步马达代码');sync_code(MODULE_BLOCK+0x8000,155634-0x8000)
+
+assert(native(fn(OFF_MAGIC))==0x4d544c42,'native magic')
+module_ready=true
+end
+
+local function resident(REG_BLK)
+  local app,page,icons=REG_BLK,REG_BLK+0x40,REG_BLK+0xb0
+  local stub,ui=REG_BLK+0xe8,REG_BLK+0x150
+  local v={
+    [0x8]=REG_BLK+0x280,[0xc]=0x2c69ddbf,[0x10]=APP_ID,
+    [0x1c]=(stub-0x20000000)|1,
+    [0x44]=ui,[0x50]=REG_BLK+0x280,[0x54]=PAGE_ID,[0x64]=0x20404,
+    [0x70]=fn(OFF_PGSIGNAL),[0x88]=fn(OFF_PGCREATE),[0x8c]=fn(OFF_PGRESUME),
+    [0x94]=fn(OFF_PGPAUSE),[0x98]=fn(OFF_PGPAUSE),[0xa0]=fn(OFF_PGDESTROY),[0xb0]=page,
+    [0xe8]=0x47704800,[0xec]=REG_BLK+0x2c0,
+    [0xf0]=0x52474554,[0xf8]=2,
+    [0xfc]=0xc4497cd,[0x100]=0xc4467b5,[0x104]=0xc448749,[0x108]=0xc2a47a1,
+    [0x10c]=app,[0x110]=page,[0x114]=icons,[0x118]=APP_ID,[0x11c]=PAGE_ID,
+    [0x128]=0x200a3938,[0x12c]=0x200a1de8,
+    [0x150]=0x4955425a,[0x154]=page,[0x158]=lvgl.EVENT.DRAW_POST_END,[0x15c]=lvgl.EVENT.DRAW_MAIN,
+    [0x1d0]=lvgl.EVENT.SHORT_CLICKED,[0x1d4]=lvgl.FLAG.SCROLLABLE,
+    [0x1d8]=lvgl.FLAG.GESTURE_BUBBLE,[0x1dc]=REG_BLK+0x1000,
+    [0x1e0]=fn(OFF_APP_EVENT),[0x1e4]=fn(OFF_APP_TICK),
+  }
+  local strings={ [0x280]='com.koropu.music.native',[0x2a0]='S:/data/koropu-native-icon.bin',[0x2c0]=TITLE }
+  local chunks,positions={},{}
+  for off,w in pairs(v) do chunks[off]=string.pack('<I4',w) end
+  for off,s in pairs(strings) do chunks[off]=s..'\0' end
+  for off in pairs(chunks) do positions[#positions+1]=off end
+  table.sort(positions)
+  local out,cursor={},0
+  for _,off in ipairs(positions) do
+    assert(off>=cursor,'descriptor overlap')
+    out[#out+1]=string.rep('\0',off-cursor);out[#out+1]=chunks[off];cursor=off+#chunks[off]
+  end
+  assert(cursor<0x1000,'state overlaps descriptor')
+  out[#out+1]=string.rep('\0',RES.size-cursor)
+  return table.concat(out)
+end
+local function write_icon()
+  local pixels={string.pack('<I4',5+100*1024+100*2097152)}
+  for y=0,99 do for x=0,99 do
+    local c=((x-50)*(x-50)+(y-50)*(y-50)<=46*46) and 0xffd5ecd5 or 0
+    if x>=18 and x<=82 and math.abs(y-(50+20*math.sin(x*0.22)))<4 then c=0xff426333 end
+    pixels[#pixels+1]=string.pack('<I4',c)
+  end end
+  local f=assert(io.open('/data/koropu-native-icon.bin','wb'),'icon write failed')
+  assert(f:write(table.concat(pixels)));assert(f:close(),'icon close failed')
+end
+local function arm_registrar()
+BRIDGE=native(MALLOC,128);own(BRIDGE,128)
+local code=string.pack('<I4I4I4I4',0x4b024901,0xbf004718,BRIDGE,fn(OFF_TIMER_BOOTSTRAP))
+local blob=string.pack('<I4I4I4I4I4I4I4I4',0x544d425a,0xc25a289,fn(OFF_REGTICK),600,BLOCK+0xf0,0,0,0)
+..code..string.rep('\0',80)
+local p,owner=owned_string(blob);native(MEMCPY,BRIDGE,p,128);assert(#owner==128)
+sync_code(BRIDGE+32,16)
+REG_TIMER=lvgl.Timer{period=100,repeat_count=-1,paused=true,cb=function(t) t:pause() end}
+local ud=tonumber(tostring(REG_TIMER):match('0x(%x+)$'),16);assert(heap(ud,4),'timer userdata')
+local tp=word(read(ud,4),0);assert(heap(tp,24),'timer pointer')
+local raw=read(tp,24)
+assert(word(raw,0)==100 and word(raw,16)==0xffffffff and heap(word(raw,12),8),'timer ABI')
+local cb=word(raw,8);assert(cb>=0xc080001 and cb<0xc7ea438 and cb%2==1,'timer callback ABI')
+own(tp+8,4);write32(tp+8,(BRIDGE+32-0x20000000)|1);REG_TIMER:ready();REG_TIMER:resume()
+end
+local root=lvgl.Object(nil,{w=336,h=480,bg_color=0xf7f5f0,bg_opa=lvgl.OPA(100),border_width=0,pad_all=0})
+root:clear_flag(lvgl.FLAG.SCROLLABLE | lvgl.FLAG.CLICKABLE | lvgl.FLAG.PRESS_LOCK)
+root:add_flag(lvgl.FLAG.EVENT_BUBBLE | lvgl.FLAG.GESTURE_BUBBLE)
+local title_font,body=lvgl.Font('MiSans-Regular',32),lvgl.Font('MiSans-Regular',22)
+local version_font=lvgl.Font('MiSans-Regular',18)
+local function label(text,y,h,font,color)
+local o=lvgl.Label(root,{text=text,width=304,height=h,text_font=font,text_color=color,text_align=1,
+align={type=lvgl.ALIGN.TOP_LEFT,x_ofs=16,y_ofs=y}})
+o:clear_flag(lvgl.FLAG.CLICKABLE | lvgl.FLAG.PRESS_LOCK)
+o:add_flag(lvgl.FLAG.EVENT_BUBBLE | lvgl.FLAG.GESTURE_BUBBLE);return o
+end
+label(TITLE,96,48,title_font,0x303a34)
+local compatibility=label('小米手环 9 Pro · N67\n3.1.190 · 余音原生 v18',164,64,version_font,0x6a746d)
+local install=lvgl.Object(root,{w=304,h=76,bg_color=0xdce6dd,bg_opa=lvgl.OPA(100),radius=28,
+border_width=0,pad_all=0,align={type=lvgl.ALIGN.TOP_LEFT,x_ofs=16,y_ofs=270}})
+install:clear_flag(lvgl.FLAG.SCROLLABLE | lvgl.FLAG.PRESS_LOCK)
+install:add_flag(lvgl.FLAG.CLICKABLE | lvgl.FLAG.EVENT_BUBBLE | lvgl.FLAG.GESTURE_BUBBLE)
+local caption=lvgl.Label(install,{text='安装应用',width=292,height=32,text_font=body,text_color=0x344b3d,text_align=1,
+align={type=lvgl.ALIGN.CENTER,x_ofs=0,y_ofs=0}})
+caption:clear_flag(lvgl.FLAG.CLICKABLE | lvgl.FLAG.PRESS_LOCK)
+caption:add_flag(lvgl.FLAG.EVENT_BUBBLE | lvgl.FLAG.GESTURE_BUBBLE)
+local function system_version()
+local f=io.open('/system/version/version.ini','rb');if not f then return nil end
+local raw=f:read('*a');f:close();return raw and raw:match('version%s*=%s*([%d.]+)')
+end
+phase=function(s) mark(s);caption:set{text=s} end
+local function port_check_abi() end
+local OFF_ENGINE_START=0x85b8
+local ACT_TIMER,ACT_BRIDGE
+local function activate_engine()
+  phase('启动播放服务')
+  assert(not ACT_BRIDGE,'服务启动已安排，请勿重复安装')
+  ACT_BRIDGE=native(MALLOC,128);assert(heap(ACT_BRIDGE,128),'bridge allocation');own(ACT_BRIDGE,128)
+  local data=string.pack('<I4I4I4I4I4I4I4I4',0x4d454b31,BLOCK,BLOCK+0xb0,word(read(BLOCK+0x130,4),0),0,0,0,0)
+  local code=string.pack('<I4I4I4I4',0x4b024901,0xbf004718,ACT_BRIDGE,fn(OFF_ENGINE_START))
+  local p,owner=owned_string(data..code..string.rep('\0',80));native(MEMCPY,ACT_BRIDGE,p,128);assert(#owner==128)
+  sync_code(ACT_BRIDGE+32,16)
+  ACT_TIMER=lvgl.Timer{period=100,repeat_count=-1,paused=true,cb=function(t)t:pause()end};keep(ACT_TIMER)
+  local ud=tonumber(tostring(ACT_TIMER):match('0x(%x+)$'),16);assert(heap(ud,4),'timer userdata')
+  local tp=word(read(ud,4),0);assert(heap(tp,24),'timer pointer')
+  local raw=read(tp,24)
+  assert(word(raw,0)==100 and word(raw,16)==0xffffffff and heap(word(raw,12),8),'timer ABI')
+  local cb=word(raw,8);assert(cb>=0x0c080001 and cb<0x0c7ea438 and cb%2==1,'timer callback ABI')
+  own(tp+8,4);write32(tp+8,(ACT_BRIDGE+32-0x20000000)|1)
+  ACT_TIMER:ready();ACT_TIMER:resume()
+  for _=1,80 do
+    yield_step()
+    local status=read(ACT_BRIDGE+20,12)
+    if word(status,0)==2 then
+      if word(status,4)==0xffffffef then error('后端已驻留，请先重启手环') end
+      if word(status,4)==0xffffffe6 then error('应用列表入口创建失败 -26，请重启后重装') end
+      assert(word(status,4)==0 and word(status,8)==1,'播放服务启动失败')
+      caption:set{text='余音已安装'}
+      compatibility:set{text='应用列表 → 余音\n播放用余音 · 传歌用余音同步'}
+      return
+    end
+  end
+  error('启动超时，重启后重装')
+end
+
+local function install_app()
+local version=system_version()
+assert(version=='3.1.190','系统版本不支持：'..tostring(version or '无法读取'))
+port_check_abi()
+if not armed then
+assert(lvgl.EVENT.DRAW_POST_END~=nil and lvgl.EVENT.DRAW_MAIN~=nil,'缺少原生绘制事件')
+    phase('校验固件接口')
+assert(read(0x2c0df2d4,8)==string.char(45,233,240,65,138,176,0,175),'固件接口不匹配')
+assert(read(0x2c0df33c,8)==string.char(128,181,1,35,0,175,255,247),'固件接口不匹配')
+assert(read(0x2c0df348,8)==string.char(45,233,240,65,138,176,0,175),'固件接口不匹配')
+assert(read(0x2c0df3b4,8)==string.char(128,181,130,176,0,175,250,113),'固件接口不匹配')
+assert(read(0x2c0e305c,8)==string.char(152,181,4,70,0,175,40,185),'固件接口不匹配')
+assert(read(0x2c0e4744,8)==string.char(128,181,0,175,40,177,12,34),'固件接口不匹配')
+assert(read(0x2c0e4776,8)==string.char(128,181,0,175,32,177,255,41),'固件接口不匹配')
+assert(read(0x2c0e6a00,8)==string.char(45,233,240,79,124,78,133,176),'固件接口不匹配')
+assert(read(0x2c0eb470,8)==string.char(144,181,133,176,0,175,4,70),'固件接口不匹配')
+assert(read(0x2c0ee82c,8)==string.char(128,181,132,176,0,33,0,175),'固件接口不匹配')
+assert(read(0x2c1610b8,8)==string.char(128,181,132,176,0,175,57,70),'固件接口不匹配')
+assert(read(0x2c1a4c04,8)==string.char(45,233,248,79,70,75,6,70),'固件接口不匹配')
+assert(read(0x2c1a4df8,8)==string.char(248,181,0,35,13,70,4,70),'固件接口不匹配')
+assert(read(0x2c1a533c,8)==string.char(240,181,131,176,12,70,5,70),'固件接口不匹配')
+assert(read(0x2c1ab3d8,8)==string.char(45,233,240,79,5,70,143,176),'固件接口不匹配')
+assert(read(0x2c1b4514,8)==string.char(144,181,131,176,0,175,29,243),'固件接口不匹配')
+assert(read(0x2c1b454c,8)==string.char(14,180,128,181,131,176,0,175),'固件接口不匹配')
+assert(read(0x2c1b8714,8)==string.char(14,180,45,233,240,79,136,176),'固件接口不匹配')
+assert(read(0x2c1bb1b0,8)==string.char(128,181,136,176,0,175,120,96),'固件接口不匹配')
+assert(read(0x2c23af58,8)==string.char(176,181,4,70,21,70,0,175),'固件接口不匹配')
+assert(read(0x2c23ba44,8)==string.char(45,233,240,65,132,176,13,70),'固件接口不匹配')
+assert(read(0x2c23baba,8)==string.char(240,181,133,176,13,70,0,175),'固件接口不匹配')
+assert(read(0x2c23f09c,8)==string.char(152,181,1,70,0,175,4,72),'固件接口不匹配')
+assert(read(0x2c241158,8)==string.char(45,233,248,67,4,70,0,175),'固件接口不匹配')
+assert(read(0x2c242784,8)==string.char(45,233,240,65,130,176,144,248),'固件接口不匹配')
+assert(read(0x2c242e8a,8)==string.char(45,233,248,67,13,70,0,175),'固件接口不匹配')
+assert(read(0x2c25a288,8)==string.char(45,233,240,65,6,70,0,175),'固件接口不匹配')
+assert(read(0x2c25eba0,8)==string.char(152,181,1,70,0,175,4,72),'固件接口不匹配')
+assert(read(0x2c25ebbc,8)==string.char(152,181,1,70,0,175,4,72),'固件接口不匹配')
+assert(read(0x2c2617d8,8)==string.char(45,233,240,67,14,70,137,176),'固件接口不匹配')
+assert(read(0x2c263e08,8)==string.char(45,233,240,65,4,70,13,70),'固件接口不匹配')
+assert(read(0x2c2665f0,8)==string.char(45,233,240,79,22,70,128,70),'固件接口不匹配')
+assert(read(0x2c2a47a0,8)==string.char(176,181,130,176,13,75,2,175),'固件接口不匹配')
+assert(read(0x2c37c0d0,8)==string.char(45,233,248,67,0,35,11,96),'固件接口不匹配')
+assert(read(0x2c37dba4,8)==string.char(152,181,0,175,250,247,152,251),'固件接口不匹配')
+assert(read(0x2c37e1b4,8)==string.char(14,180,144,181,130,176,0,175),'固件接口不匹配')
+assert(read(0x2c37e1f4,8)==string.char(144,181,135,176,2,175,7,241),'固件接口不匹配')
+assert(read(0x2c37e30c,8)==string.char(14,180,144,181,130,176,0,175),'固件接口不匹配')
+assert(read(0x2c37f0fc,8)==string.char(176,181,132,176,13,70,0,175),'固件接口不匹配')
+assert(read(0x2c37f458,8)==string.char(176,181,132,176,0,175,13,70),'固件接口不匹配')
+assert(read(0x2c3bd178,8)==string.char(128,181,0,175,80,185,3,32),'固件接口不匹配')
+assert(read(0x2c3be5e8,8)==string.char(45,233,240,71,140,176,5,70),'固件接口不匹配')
+assert(read(0x2c3be6c8,8)==string.char(248,181,5,70,0,175,7,32),'固件接口不匹配')
+assert(read(0x2c4467b4,8)==string.char(128,181,7,75,0,175,26,104),'固件接口不匹配')
+assert(read(0x2c448748,8)==string.char(128,181,0,175,64,177,5,75),'固件接口不匹配')
+assert(read(0x2c4497cc,8)==string.char(45,233,240,79,133,176,139,70),'固件接口不匹配')
+assert(read(0x2c4b49f0,8)==string.char(95,248,0,240,97,102,39,0),'固件接口不匹配')
+assert(read(0x2c4f5c2c,8)==string.char(240,181,133,176,12,70,0,175),'固件接口不匹配')
+assert(read(0x2c4f5db8,8)==string.char(45,233,240,65,4,70,0,175),'固件接口不匹配')
+    phase('检查注入接口');probe_batch();write_media();collectgarbage('collect');load_module()
+phase('检查应用注册')
+local found=native(fn(OFF_INSTALL_CHECK),0xc4467b5,APP_ID)
+if heap(found,4) then
+error('旧版模块仍驻留，请先重启手环再安装 v18')
+end
+assert(found==0,'注册表未就绪 '..found..'，请打开应用列表后重试')
+phase('准备系统音乐图标')
+if BLOCK==0 then BLOCK=native(MALLOC,RES.size);own(BLOCK,RES.size) end
+if not block_ready then
+ local blob=resident(BLOCK);local p,owner=owned_string(blob)
+ native(MEMCPY,BLOCK,p,#blob);assert(#owner==RES.size);sync_code(BLOCK+0xe8,8)
+ block_ready=true
+end
+phase('注册应用图标');arm_registrar();armed=true
+end
+for _=1,60 do
+ for __=1,10 do yield_step() end
+ local bytes=read(BLOCK+0xf0,96);local stage,bc=word(bytes,4),word(bytes,0x5c)
+ if stage==3 and heap(word(bytes,0x40),32) then
+  activate_engine();return
+ end
+ assert(stage<0x100,'原生注册失败 '..stage..' / '..bc)
+ phase('等待系统列表 '..stage..' / '..bc)
+end
+error('列表入口未就绪，请退出表盘并打开系统应用列表后重试')
+end
+install:onevent(lvgl.EVENT.SHORT_CLICKED,function()
+if work then return end
+caption:set{text='正在安装…'};work=coroutine.create(install_app)
+end)
+local scheduler=lvgl.Timer{period=50,repeat_count=-1,cb=function(t)
+if work then
+local ok,err=coroutine.resume(work)
+if not ok then
+mark('FAIL '..tostring(err));compatibility:set{text=tostring(err):sub(-120),text_color=0x886879}
+caption:set{text='重试安装'};work=nil
+elseif coroutine.status(work)=='dead' then work=nil end
+end
+t:resume()
+end}
+keep(root);keep(scheduler)
+local prev=io.open(MARK,'rb');if prev then log('prev: '..tostring(prev:read('*a')));prev:close() end
+log('=== ready '..TITLE..' v'..RELEASE..' native='..MODULE_SIZE)
+assert(#MODULE_BIN==MODULE_SIZE,'invalid installer payload')

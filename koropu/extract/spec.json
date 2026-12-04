@@ -1,0 +1,14 @@
+{
+  "preview": "koropu/extract/preview.block",
+  "version": 0,
+  "id": "990000000181",
+  "name": "N67 Gomoku MD3 BLE dev3",
+  "styleName": "格式1",
+  "entry_index": 0,
+  "files": [
+    {
+      "name": "_lua/_Lua/main.lua",
+      "path": "koropu/extract/00_main.lua"
+    }
+  ]
+}
